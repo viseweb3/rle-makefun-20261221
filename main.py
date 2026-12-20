@@ -14,6 +14,7 @@ with open("/input/" + name, "rb") as f:
 
 out = bytearray()
 extend = out.extend
+pair = PAIR  # local binding: one less global lookup per run
 if data:
     prev = data[0]
     count = 0
@@ -21,10 +22,10 @@ if data:
         if ch == prev:
             count += 1
         else:
-            extend(PAIR[prev][count] if count < 10 else bytes((prev,)) + str(count).encode())
+            extend(pair[prev][count] if count < 10 else bytes((prev,)) + str(count).encode())
             prev = ch
             count = 1
-    extend(PAIR[prev][count] if count < 10 else bytes((prev,)) + str(count).encode())
+    extend(pair[prev][count] if count < 10 else bytes((prev,)) + str(count).encode())
 
 with open("/output/" + name[:-3] + ".out", "wb") as f:
     f.write(out)
